@@ -43,6 +43,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -157,16 +158,37 @@ def apkbuild_info(text):
 
 
 def upstream_commits(url):
-    """[(短い sha, 件名, 本文)]。直近 GIT_DEPTH コミットを中身なしで取って読む。"""
-    with tempfile.TemporaryDirectory() as d:
-        try:
-            subprocess.run(["git", "clone", "-q", "--bare", "--filter=blob:none",
-                            f"--depth={GIT_DEPTH}", "--single-branch", url, d],
-                           check=True, capture_output=True, timeout=300)
-            log = subprocess.run(["git", "-C", d, "log", "--format=%H%x1f%s%x1f%b%x1e"],
-                                 check=True, capture_output=True, text=True).stdout
-        except (subprocess.SubprocessError, OSError) as e:
-            raise WatchError(f"{url}: git で取れない: {e}") from e
+    """[(短い sha, 件名, 本文)]。直近 GIT_DEPTH コミットを中身なしで取って読む。
+
+    上流サーバーの一時的な不調で監視全体を落とさないよう clone は
+    最大3回まで再試行する。3回とも取れなければ従来どおり WatchError
+    （判定できない）で失敗させる。git の stderr も残す。capture した
+    まま捨てると、失敗の理由がログから追えないため。
+    """
+    last_error = None
+    for attempt in range(3):
+        if attempt:
+            time.sleep(5 * attempt)
+        # ignore_cleanup_errors: 部分 clone の後始末（gc 等）と競合して
+        # TemporaryDirectory の削除が Directory not empty で失敗し、
+        # 読めたはずの結果まで失うことがある（2026-12-16 実測）。
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            try:
+                subprocess.run(["git", "clone", "-q", "--bare", "--filter=blob:none",
+                                f"--depth={GIT_DEPTH}", "--single-branch", url, d],
+                               check=True, capture_output=True, timeout=120)
+                log = subprocess.run(["git", "-C", d, "log", "--format=%H%x1f%s%x1f%b%x1e"],
+                                     check=True, capture_output=True, text=True).stdout
+                break
+            except subprocess.CalledProcessError as e:
+                stderr = (e.stderr or b"")
+                if isinstance(stderr, bytes):
+                    stderr = stderr.decode("utf-8", "replace")
+                last_error = f"{e}: {stderr.strip()[-500:]}"
+            except (subprocess.SubprocessError, OSError) as e:
+                last_error = str(e)
+    else:
+        raise WatchError(f"{url}: git で取れない（3回試行）: {last_error}")
     out = []
     for rec in log.split("\x1e"):
         parts = rec.strip("\n").split("\x1f")
