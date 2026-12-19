@@ -89,9 +89,14 @@ else
     # 加えて mirror/busybox には新しいタグが無いことがあり、
     # 実際に 1_38_0 は 404 だった（2026-10-09 実測）。
     # 検証できる経路を第一候補にし、GitHub ミラーは最後の保険に回す。
+    # Buildroot のミラーは公式 tarball そのものを配布しており、
+    # チェックサム検証もそのまま通る（1.38.0 で実測一致、2026-12-19）。
+    # busybox.net がタイムアウトしたときの実効的な保険はこちらで、
+    # GitHub ミラーはタグ欠落で 404 になるため最後に置く。
     urls=(
         "${BUSYBOX_BASE_URL}/${tarball_filename}"
         "https://www.busybox.net/downloads/${tarball_filename}"
+        "https://sources.buildroot.net/busybox/${tarball_filename}"
         "${BUSYBOX_GITHUB_MIRROR}/archive/refs/tags/${github_tag_version}.tar.gz"
     )
 
