@@ -38,7 +38,7 @@ BUSYBOX_VERSION ?= 1.38.0
 # 0.52.1 → 0.63.2 で meson のオプション os / capabilities / rootprefix /
 # split-usr / termcap が上流から削除されている。
 # tarball は GitHub の自動生成アーカイブのみ（releases/download は全版 404）。
-OPENRC_VERSION ?= 0.63.2
+OPENRC_VERSION ?= 0.64.3
 
 # Alpine Linux（ビルド環境のベースイメージ）
 ALPINE_VERSION ?= 3.24
