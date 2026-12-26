@@ -17,11 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Added に並べ直し、この節を空の雛形に戻す
 -->
 
-**次の版: なし**（公開イメージの中身を変える変更がまだ無い）
+**次の版: マイナー（3.3.0）**
 
 ### メジャー
 
 ### マイナー
+
+- OpenRC を 0.63.2 → 0.64.4 に上げた（チェックサムは Gentoo Manifest の SHA-512 と突合。ビルドオプションは存続を確認。CI は Actions 無料枠切れのため未実行、2027-01-01 のリセット後に確認する）
 
 ### パッチ
 

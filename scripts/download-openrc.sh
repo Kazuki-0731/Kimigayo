@@ -101,12 +101,17 @@ fi
 #
 # OpenRC は公式の SHA-256 一覧を公開していない。ここに書いてある値は
 # Alpine aports の main/openrc/APKBUILD の sha512sums と突合して確認したもの。
+# 0.64.4 は Alpine 未収録のため Gentoo sys-apps/openrc Manifest の
+# SHA-512 と突合して確認した（2026-12-26）。
 # tarball は GitHub の自動生成アーカイブなので、理論上は再生成でバイト列が
 # 変わりうる。合わなくなったら改竄を疑う前に aports 側と突合する。
 log_info "Verifying SHA-256 checksum..."
 
 expected_sha256=""
 case "$OPENRC_VERSION" in
+    "0.64.4")
+        expected_sha256="98248166607003d06ecb8d323d2f2da3e29d90fad39b1ffa4799a9e3eb87205c"
+        ;;
     "0.63.2")
         expected_sha256="a8a890338952202b5893c53b639b098850279a7149e2fc4d42515283facd00e8"
         ;;
