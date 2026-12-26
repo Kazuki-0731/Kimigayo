@@ -75,7 +75,7 @@ v3.2.0 の公開イメージのサイズを 2026-10-16 に実測（起動・メ�
 
 **測定条件**: サイズは 2026-10-16 / 対象は v3.2.0 の公開イメージ（起動・メモリは v3.1.0 と同じ） / ホストは macOS（Apple Silicon, arm64）/
 Alpine 3.24 ベースのビルド環境 /
-カーネル 6.18.55・musl 1.2.6・BusyBox 1.38.0・OpenRC 0.63.2。
+カーネル 6.18.55・musl 1.2.6・BusyBox 1.38.0・OpenRC 0.64.4。
 
 | 何を | どう測ったか |
 | --- | --- |
@@ -162,7 +162,7 @@ OpenRC（バイナリ9個 + 共有ライブラリ2本 + ヘルパ）で、どの
 | **Linux カーネル** | 6.18.55 (LTS) | ベアメタル／QEMU 検証用（イメージには含まれない）。EOL 2028-12 |
 | **musl libc** | 1.2.6 | C ライブラリ（軽量でシンプル） |
 | **BusyBox** | 1.38.0 | コアユーティリティ（単一バイナリで多数の Unix コマンド） |
-| **OpenRC** | 0.63.2 | Init システム（systemd より軽量でシンプル） |
+| **OpenRC** | 0.64.4 | Init システム（systemd より軽量でシンプル） |
 | Alpine Linux | 3.24 | ビルド環境のベース（成果物には含まれない） |
 
 バージョンの定義は [versions.mk](versions.mk) が唯一の場所。
@@ -419,7 +419,7 @@ distroless は 2026-10-11 の値。
 - ✅ **約3倍軽量**: 2.55MB vs 8.42MB（x86_64。arm64 でも 2.96 vs 8.66MB）
 - ⚠️ **常駐メモリはほぼ同じ**: 288KB vs 268KB（arm64。v3.0.2 から BusyBox が動的リンク）
 - ✅ **パッケージマネージャーなし**: セキュリティ優先の設計（Alpine は apk を含む）
-- ✅ **Init を同梱**: OpenRC 0.63.2（Alpine のイメージには Init が入っていない）
+- ✅ **Init を同梱**: OpenRC 0.64.4（Alpine のイメージには Init が入っていない）
 - ✅ **不変インフラ**: ビルド時に全て決定、実行時の変更を排除
 
 #### vs distroless
@@ -589,7 +589,7 @@ variant passes `scripts/verify-image.sh` (40 checks; 39 for Minimal, which has n
 
 **Measurement conditions**: sizes 2026-10-16, published v3.2.0 images (boot/memory same as v3.1.0), host is macOS on Apple Silicon
 (arm64). Build environment is based on Alpine 3.24, with kernel 6.18.55 /
-musl 1.2.6 / BusyBox 1.38.0 / OpenRC 0.63.2.
+musl 1.2.6 / BusyBox 1.38.0 / OpenRC 0.64.4.
 
 | What | How |
 | --- | --- |
