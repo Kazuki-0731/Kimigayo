@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### マイナー
 
-- OpenRC を 0.63.2 → 0.64.4 に上げた（チェックサムは Gentoo Manifest の SHA-512 と突合。ビルドオプションは存続を確認。CI は Actions 無料枠切れのため未実行、2027-01-01 のリセット後に確認する）
+- OpenRC を 0.63.2 → 0.64.4 に上げた（チェックサムは Gentoo Manifest の SHA-512 と突合。ビルドオプションは存続を確認。パブリックリポジトリのため Actions 無料枠の影響を受けず、Build and Verify All Images が成功）
 
 ### パッチ
 
