@@ -24,7 +24,7 @@
 # 6.18 は longterm（LTS）。EOL 2028-12。
 # 6.6 からの移行で src/kernel/patches/0002-0004（GCC 15 向け -std=gnu11 回避策）が
 # 上流取り込み済みとなり不要になった。詳細は CLAUDE.md「パッチはなぜ存在するか」節。
-KERNEL_VERSION ?= 6.18.55
+KERNEL_VERSION ?= 6.18.71
 
 # musl libc
 MUSL_VERSION ?= 1.2.6

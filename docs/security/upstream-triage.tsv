@@ -47,6 +47,8 @@ CVE-2026-88838	busybox	not-affected	非 root の mount のオプション検査�
 CVE-2026-88839	busybox	patched	src/busybox/patches/0015-CVE-2026-88839-libpwdgrp-tokenize-heap-overflow.patch（上流 c2dec52）
 CVE-2026-88840	busybox	patched	src/busybox/patches/0016-CVE-2026-88840-tls-client-hello-oob-read.patch（上流 e97224f）。minimal は ssl_server を外した
 CVE-2026-88841	busybox	not-affected	dpkg の write_status_file。dpkg は全バリアントで無効
+CVE-2026-124747	busybox	patched	src/busybox/patches/0024-CVE-2026-124747-wget-ftp-resume-overflow.patch（Alpine 0045、sha512 一致。2026-12-28 に取り込み）。wget の FTP レジュームのヒープオーバーフロー。standard/extended のみ（minimal は wget なし）
+CVE-2026-107891	musl	patched	src/libc/patches/0008-CVE-2026-107891-regcomp-int-overflow.patch（Alpine aports CVE-2026-107891.patch、sha512 一致。2026-12-28 に取り込み）。regcomp の整数オーバーフロー
 CVE-2025-26519	musl	fixed-upstream	musl 1.2.6 の src/locale/iconv.c に e5adcd97 と c47ad25e の修正行が両方ある（L505 / L551）
 alpine:busybox:0001-ash-exec-busybox.static.patch	busybox	not-affected	Alpine の busybox.static 用。セキュリティと無関係
 alpine:busybox:0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch	busybox	not-affected	sub() の置換文字列の POSIX 準拠の修正。セキュリティと無関係
@@ -90,6 +92,10 @@ alpine:busybox:0039-Install-lsblk-to-bin-instead-of-usr-bin.patch	busybox	not-af
 alpine:busybox:0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch	busybox	patched	Kimigayo 0002 と変更行が一致（逆適用で当たる）
 alpine:busybox:0041-less-Support-the-T-option.patch	busybox	not-affected	mandoc 互換の機能追加
 alpine:busybox:0042-modprobe-Check-for-ELF-header-to-determine-if-module.patch	busybox	not-affected	Alpine のカーネル設定の都合
+alpine:busybox:0043-awk-fix-use-after-free-when-evaluating-args-changes-.patch	busybox	patched	CVE-2026-38753 の行を参照
+alpine:busybox:0044-wget-control-chars-or-spaces-in-url.patch	busybox	patched	CVE-2025-60876 の行を参照
+alpine:busybox:0045-wget-fix-heap-overflow-on-FTP-resume-past-reported-file-size.patch	busybox	patched	CVE-2026-124747 の行を参照（sha512 一致）
+alpine:busybox:0046-ash-fix-stack-overflow-in-evalfun.patch	busybox	patched	CVE-2026-38755 の行を参照
 alpine:busybox:0001-tar-fix-16018-masking-of-potentially-malicious-tar-cpio-content.patch	busybox	patched	（3.24-stable）1.38.0 には当たらない。残っていた UNAME_GNAME 分岐は CVE-2025-46394 の行のパッチで直した
 alpine:busybox:0001-netstat-sanitize-process-names.patch	busybox	patched	（3.24-stable）master の 0036 と同じ変更。CVE-2024-58251 の行を参照
 alpine:musl:handle-aux-at_base.patch	musl	not-affected	gcompat 用 ELF インタプリタの都合
@@ -98,6 +104,7 @@ alpine:musl:0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch	musl
 alpine:musl:fix-loongarch64-zero-len-extcontext.patch	musl	not-affected	loongarch64 専用
 alpine:musl:fstatat-null.patch	musl	not-affected	path=NULL + AT_EMPTY_PATH の互換。OpenRC は NULL を渡さない
 alpine:musl:adjust-paths.patch	musl	not-affected	Alpine の utmps の都合
+alpine:musl:CVE-2026-107891.patch	musl	patched	CVE-2026-107891 の行を参照（sha512 一致）
 alpine:openrc:0001-call-sbin-mkmntdirs-in-localmount-OpenRC-service.patch	openrc	not-affected	Alpine の mkmntdirs の都合
 alpine:openrc:0002-fsck-don-t-add-C0.patch	openrc	not-affected	機能互換
 alpine:openrc:0003-rc-pull-in-sysinit-and-boot-as-stacked-levels-when-n.patch	openrc	not-affected	ランレベル遷移の機能修正

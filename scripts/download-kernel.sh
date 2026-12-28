@@ -195,6 +195,9 @@ verify_checksum() {
     local expected=""
 
     case "$KERNEL_VERSION" in
+        6.18.71)
+            expected="d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536"
+            ;;
         6.18.55)
             expected="f410638061a165c12f42ab871d2f3fcd525515359b5faeee80969cff84524df9"
             ;;

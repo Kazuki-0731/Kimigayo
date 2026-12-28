@@ -5,7 +5,7 @@
 
 ## 現在のパッチ
 
-**0件。** Linux 6.18.55 には当てるものが無い。
+**0件。** Linux 6.18.71 には当てるものが無い。
 
 `apply-kernel-patches.sh` は0件なら
 `No patches to apply (this is normal for Linux <version>)` と出して通る。
