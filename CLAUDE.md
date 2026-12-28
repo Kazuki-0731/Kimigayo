@@ -389,7 +389,7 @@ CVE 情報・Alpine のパッケージ版は、コードやドキュメントに
 持つが、**その `config.mk` 自体が誰からも読まれていない**）。
 
 ```makefile
-KERNEL_VERSION  ?= 6.18.55   # LTS, EOL 2028-12
+KERNEL_VERSION  ?= 6.18.71   # LTS, EOL 2028-12
 MUSL_VERSION    ?= 1.2.6
 BUSYBOX_VERSION ?= 1.38.0
 OPENRC_VERSION  ?= 0.64.4
@@ -616,6 +616,8 @@ make benchmark             # 全ベンチマーク
 | `src/libc/patches/0001-CVE-2026-40200-qsort-stack-corruption.patch` | musl の qsort のスタック破壊。上流の 3 コミットで、musl 1.2.6 の次の版で不要になる。Alpine aports と sha512 で突合 |
 | `src/libc/patches/0002-CVE-2026-6042-iconv-gb18030-dos.patch` | musl の iconv（GB18030）の CPU DoS。同上 |
 | `src/busybox/patches/0005`〜`0023`・`src/libc/patches/0003`〜`0007` | 2026-10-14 に上流との差分（`watch-upstream-fixes.py`）で見つかった、修正があるのに持っていなかったもの。**出所と照合方法は各パッチの冒頭、仕分けは `docs/security/upstream-triage.tsv`**（ここに重複させない）。上流 git・Alpine（sha512 一致）・Debian から取った。上流が版を出したら、含まれているものから消す |
+| `src/libc/patches/0008-CVE-2026-107891-regcomp-int-overflow.patch` | musl の `regcomp` の整数オーバーフロー（信頼できない正規表現でヒープの範囲外書き込み）。上流コミット 7813e9119eb5 で、musl 1.2.6 の次の版で不要になる。Alpine aports の `CVE-2026-107891.patch` を sha512 で突合して取り込んだ（2026-12-28） |
+| `src/busybox/patches/0024-CVE-2026-124747-wget-ftp-resume-overflow.patch` | wget の FTP レジュームで、サーバー申告のファイルサイズより大きい再開位置を受けるとヒープオーバーフロー。BusyBox の ML 投稿（2026-12-17）で、Alpine aports の `0045-...` を sha512 で突合して取り込んだ（2026-12-28）。wget を持つ Standard / Extended のみ（Minimal は `CONFIG_WGET=n`）。上流が版を出したら消す |
 | `0017-CVE-2018-1000500-wget-https-fail-closed.patch` | **挙動の変更を伴う。** wget の https は `--no-check-certificate` なしでは失敗する（内部 TLS が証明書を検証しないため。Alpine と同じ。2026-10-14 にユーザーが決定）。`verify-image.sh` が見る |
 | `0021-bunzip2-runcnt-overflow.patch` | 上流のコミットから testsuite の部分（バイナリのサンプルを含む）を外したもの。サンプルは `tests/samples/` にあり `verify-image.sh` が使う |
 
