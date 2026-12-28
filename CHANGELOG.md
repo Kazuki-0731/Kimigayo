@@ -27,6 +27,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### パッチ
 
+- musl の CVE-2026-107891（`regcomp` の整数オーバーフロー。信頼できない正規表現で
+  ヒープの範囲外書き込み）にパッチを当てた（`src/libc/patches/0008-...`。
+  上流コミット 7813e9119eb5、Alpine aports の `CVE-2026-107891.patch` と
+  sha512 で突合。musl の版は 1.2.6 のまま）
+- BusyBox の CVE-2026-124747（wget の FTP レジュームで、サーバー申告の
+  ファイルサイズより大きい再開位置を受けるとヒープオーバーフロー）に
+  パッチを当てた（`src/busybox/patches/0024-...`。BusyBox の ML 投稿
+  2026-12-17、Alpine aports の `0045-...` と sha512 で突合。
+  Standard / Extended のみ。BusyBox の版は 1.38.0 のまま）
+- Linux カーネルを 6.18.55 → 6.18.71 に上げた（6.18 LTS。
+  チェックサムは kernel.org の `sha256sums.asc` と tarball 実測で突合。
+  カーネルはイメージに含まれない）
+
 ### リリースしない（次のリリースに相乗りする）
 
 ## [3.2.0] "Himawari" (向日葵) - 2026-10-16

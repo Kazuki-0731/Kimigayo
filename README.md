@@ -75,7 +75,7 @@ v3.2.0 の公開イメージのサイズを 2026-10-16 に実測（起動・メ�
 
 **測定条件**: サイズは 2026-10-16 / 対象は v3.2.0 の公開イメージ（起動・メモリは v3.1.0 と同じ） / ホストは macOS（Apple Silicon, arm64）/
 Alpine 3.24 ベースのビルド環境 /
-カーネル 6.18.55・musl 1.2.6・BusyBox 1.38.0・OpenRC 0.64.4。
+カーネル 6.18.71・musl 1.2.6・BusyBox 1.38.0・OpenRC 0.64.4。
 
 | 何を | どう測ったか |
 | --- | --- |
@@ -159,7 +159,7 @@ OpenRC（バイナリ9個 + 共有ライブラリ2本 + ヘルパ）で、どの
 
 | コンポーネント | バージョン | 役割 |
 |---|---|---|
-| **Linux カーネル** | 6.18.55 (LTS) | ベアメタル／QEMU 検証用（イメージには含まれない）。EOL 2028-12 |
+| **Linux カーネル** | 6.18.71 (LTS) | ベアメタル／QEMU 検証用（イメージには含まれない）。EOL 2028-12 |
 | **musl libc** | 1.2.6 | C ライブラリ（軽量でシンプル） |
 | **BusyBox** | 1.38.0 | コアユーティリティ（単一バイナリで多数の Unix コマンド） |
 | **OpenRC** | 0.64.4 | Init システム（systemd より軽量でシンプル） |
@@ -588,7 +588,7 @@ variant passes `scripts/verify-image.sh` (40 checks; 39 for Minimal, which has n
 
 
 **Measurement conditions**: sizes 2026-10-16, published v3.2.0 images (boot/memory same as v3.1.0), host is macOS on Apple Silicon
-(arm64). Build environment is based on Alpine 3.24, with kernel 6.18.55 /
+(arm64). Build environment is based on Alpine 3.24, with kernel 6.18.71 /
 musl 1.2.6 / BusyBox 1.38.0 / OpenRC 0.64.4.
 
 | What | How |
