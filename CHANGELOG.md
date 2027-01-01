@@ -17,18 +17,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Added に並べ直し、この節を空の雛形に戻す
 -->
 
-**次の版: マイナー（3.3.0）**
+**次の版: 未定**
 
 ### メジャー
 
 ### マイナー
+
+### パッチ
+
+### リリースしない（次のリリースに相乗りする）
+
+## [3.3.0] "Himawari" (向日葵) - 2027-01-01
+
+**構成要素の更新と、年末に開示された CVE への対応の版。**
+OpenRC を 0.64.4 に上げ、musl / BusyBox の CVE 6 件にパッチを当てた。
+ビルド環境の Alpine は 3.25 になった（成果物には含まれない）。
+
+### Changed
 
 - ビルド環境の Alpine を 3.24 → 3.25 に上げた（3.25.1、LLVM 23。成果物には
   含まれない。libcap は 2.78 のまま構成も同じことを 3.25 のパッケージ
   インデックスで確認。カーネルは 6.18 LTS のまま）
 - OpenRC を 0.63.2 → 0.64.4 に上げた（チェックサムは Gentoo Manifest の SHA-512 と突合。ビルドオプションは存続を確認。パブリックリポジトリのため Actions 無料枠の影響を受けず、Build and Verify All Images が成功）
 
-### パッチ
+### Security
 
 - musl の CVE-2026-107891（`regcomp` の整数オーバーフロー。信頼できない正規表現で
   ヒープの範囲外書き込み）にパッチを当てた（`src/libc/patches/0008-...`。
@@ -61,8 +73,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   パッチを当てた（`src/busybox/patches/0026-...`。上流・Alpine に
   修正が無いため自作で、オリジンが変わるリダイレクトでは
   引き継ぎ認証情報を落とす）
-
-### リリースしない（次のリリースに相乗りする）
 
 ## [3.2.0] "Himawari" (向日葵) - 2026-10-16
 
