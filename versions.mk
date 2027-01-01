@@ -41,7 +41,7 @@ BUSYBOX_VERSION ?= 1.38.0
 OPENRC_VERSION ?= 0.64.4
 
 # Alpine Linux（ビルド環境のベースイメージ）
-ALPINE_VERSION ?= 3.24
+ALPINE_VERSION ?= 3.25
 
 # カーネルのメジャー系列（ダウンロード URL の v6.x 部分に使う）
 KERNEL_SERIES ?= $(firstword $(subst ., ,$(KERNEL_VERSION))).x

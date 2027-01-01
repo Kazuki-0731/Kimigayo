@@ -222,3 +222,7 @@ upstream:openrc:0ab566681708	openrc	not-affected	不正な deptree での NULL �
 upstream:openrc:4db94791dfaa	openrc	not-affected	空の softlevel ファイルで 1 バイト手前を読む。softlevel は root だけが書けるので攻撃面がない
 upstream:openrc:1cf3944ed9bc	openrc	not-affected	rc-cgroup.sh の変数の局所化と typo の修正（cgroup の誤検出）。機能修正
 upstream:openrc:29f620c16036	openrc	not-affected	openrc-run.sh で start_pre/stop_post などのフックの呼び出しが壊れていた退行の修正（原因の 529956e は 0.63.2 に含まれる）。機能修正で、セキュリティとは無関係
+alpine:musl:CVE-2026-107891-2.patch	musl	patched	CVE-2026-162324。src/libc/patches/0009 として取り込み（2027-01-01、sha512 突合）
+alpine:musl:OVE-20261229-0001.patch	musl	patched	CVE-2026-162325。src/libc/patches/0010 として取り込み（2027-01-01、sha512 突合）
+cve:CVE-2026-157324	busybox	patched	上流・Alpine に修正なし（2027-01-01 確認）。src/busybox/patches/0025 の自作パッチで Proxy ヘッダを落とす。Extended のみ
+cve:CVE-2026-157325	busybox	patched	上流・Alpine に修正なし（2027-01-01 確認）。src/busybox/patches/0026 の自作パッチで別オリジンへのリダイレクト時に認証情報を落とす

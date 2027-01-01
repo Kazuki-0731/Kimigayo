@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### マイナー
 
+- ビルド環境の Alpine を 3.24 → 3.25 に上げた（3.25.1、LLVM 23。成果物には
+  含まれない。libcap は 2.78 のまま構成も同じことを 3.25 のパッケージ
+  インデックスで確認。カーネルは 6.18 LTS のまま）
 - OpenRC を 0.63.2 → 0.64.4 に上げた（チェックサムは Gentoo Manifest の SHA-512 と突合。ビルドオプションは存続を確認。パブリックリポジトリのため Actions 無料枠の影響を受けず、Build and Verify All Images が成功）
 
 ### パッチ
@@ -39,6 +42,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Linux カーネルを 6.18.55 → 6.18.71 に上げた（6.18 LTS。
   チェックサムは kernel.org の `sha256sums.asc` と tarball 実測で突合。
   カーネルはイメージに含まれない）
+- musl の CVE-2026-162324（`regcomp` の整数オーバーフローで、
+  CVE-2026-107891 の修正が不完全だった分。2026-12-29 開示）に
+  パッチを当てた（`src/libc/patches/0009-...`。Alpine aports
+  3.25-stable の `CVE-2026-107891-2.patch` と sha512 で突合。
+  musl の版は 1.2.6 のまま）
+- musl の CVE-2026-162325（OVE-20261229-0001。netlink の送信元を
+  検証せず、CAP_NET_ADMIN を持つプロセスの偽造パケットで
+  `if_nameindex` / `getifaddrs` の呼び出し側がメモリ破壊）に
+  パッチを当てた（`src/libc/patches/0010-...`。Alpine aports の
+  `OVE-20261229-0001.patch` と sha512 で突合）
+- BusyBox の CVE-2026-157324（httpd の `Proxy:` ヘッダが CGI の
+  `HTTP_PROXY` 環境変数になる httpoxy。Extended のみ）に
+  パッチを当てた（`src/busybox/patches/0025-...`。上流・Alpine に
+  修正が無いため自作で、ヘッダを落とす）
+- BusyBox の CVE-2026-157325（wget が URL 埋め込み認証情報を
+  別オリジンへのリダイレクト先へ送る。Standard / Extended のみ）に
+  パッチを当てた（`src/busybox/patches/0026-...`。上流・Alpine に
+  修正が無いため自作で、オリジンが変わるリダイレクトでは
+  引き継ぎ認証情報を落とす）
 
 ### リリースしない（次のリリースに相乗りする）
 

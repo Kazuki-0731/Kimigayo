@@ -87,7 +87,7 @@ docker run ishinokazuki/kimigayo-os:latest uname -a
 
 ```dockerfile
 # マルチステージビルドで必要なものを準備
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 RUN apk add --no-cache nginx
 
 # 実行ファイルだけでは動かない。共有ライブラリは ldd で集める

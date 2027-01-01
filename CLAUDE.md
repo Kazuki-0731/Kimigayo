@@ -393,7 +393,7 @@ KERNEL_VERSION  ?= 6.18.71   # LTS, EOL 2028-12
 MUSL_VERSION    ?= 1.2.6
 BUSYBOX_VERSION ?= 1.38.0
 OPENRC_VERSION  ?= 0.64.4
-ALPINE_VERSION  ?= 3.24
+ALPINE_VERSION  ?= 3.25
 ```
 
 - **バージョンを上げるときは `versions.mk` だけを変える。**
@@ -618,6 +618,10 @@ make benchmark             # 全ベンチマーク
 | `src/busybox/patches/0005`〜`0023`・`src/libc/patches/0003`〜`0007` | 2026-10-14 に上流との差分（`watch-upstream-fixes.py`）で見つかった、修正があるのに持っていなかったもの。**出所と照合方法は各パッチの冒頭、仕分けは `docs/security/upstream-triage.tsv`**（ここに重複させない）。上流 git・Alpine（sha512 一致）・Debian から取った。上流が版を出したら、含まれているものから消す |
 | `src/libc/patches/0008-CVE-2026-107891-regcomp-int-overflow.patch` | musl の `regcomp` の整数オーバーフロー（信頼できない正規表現でヒープの範囲外書き込み）。上流コミット 7813e9119eb5 で、musl 1.2.6 の次の版で不要になる。Alpine aports の `CVE-2026-107891.patch` を sha512 で突合して取り込んだ（2026-12-28） |
 | `src/busybox/patches/0024-CVE-2026-124747-wget-ftp-resume-overflow.patch` | wget の FTP レジュームで、サーバー申告のファイルサイズより大きい再開位置を受けるとヒープオーバーフロー。BusyBox の ML 投稿（2026-12-17）で、Alpine aports の `0045-...` を sha512 で突合して取り込んだ（2026-12-28）。wget を持つ Standard / Extended のみ（Minimal は `CONFIG_WGET=n`）。上流が版を出したら消す |
+| `src/libc/patches/0009-CVE-2026-162324-regcomp-missed-int-overflow.patch` | musl の `regcomp` で 0008 の修正が不完全だった分（2026-12-29 開示）。Alpine aports 3.25-stable の `CVE-2026-107891-2.patch` を sha512 で突合して取り込んだ（2027-01-01）。musl 1.2.6 の次の版で不要になる |
+| `src/libc/patches/0010-CVE-2026-162325-netlink-non-kernel-source.patch` | musl の netlink（`if_nameindex`/`getifaddrs`）が送信元を検証せず、CAP_NET_ADMIN を持つプロセスの偽造パケットでメモリ破壊（OVE-20261229-0001、2026-12-29 開示）。Alpine aports の `OVE-20261229-0001.patch` を sha512 で突合（2027-01-01） |
+| `src/busybox/patches/0025-CVE-2026-157324-httpd-proxy-header-cgi-env.patch` | httpd の `Proxy:` ヘッダが CGI 環境変数 `HTTP_PROXY` になる（httpoxy）。Extended のみ（Standard は CGI 無効）。上流・Alpine に修正が無い（2027-01-01 確認）ため自作パッチでヘッダを落とす。上流が版を出したら消す |
+| `src/busybox/patches/0026-CVE-2026-157325-wget-redirect-credentials.patch` | wget が URL 埋め込み認証情報を別オリジンへのリダイレクト先へ送る。Standard / Extended のみ。上流・Alpine に修正が無い（2027-01-01 確認）ため自作パッチで、オリジンが変わるリダイレクトでは引き継ぎ認証情報を落とす。上流が版を出したら消す |
 | `0017-CVE-2018-1000500-wget-https-fail-closed.patch` | **挙動の変更を伴う。** wget の https は `--no-check-certificate` なしでは失敗する（内部 TLS が証明書を検証しないため。Alpine と同じ。2026-10-14 にユーザーが決定）。`verify-image.sh` が見る |
 | `0021-bunzip2-runcnt-overflow.patch` | 上流のコミットから testsuite の部分（バイナリのサンプルを含む）を外したもの。サンプルは `tests/samples/` にあり `verify-image.sh` が使う |
 

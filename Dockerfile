@@ -5,7 +5,7 @@
 # docker-compose.yml / Makefile が build arg として渡す。
 # ここの既定値は compose を使わず直接 docker build したときのフォールバック。
 
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 
 FROM alpine:${ALPINE_VERSION}
 
@@ -144,7 +144,7 @@ RUN apk fetch --no-cache --arch aarch64 \
     tar xzf linux-headers-*.apk && \
     cp -r usr/include/* /usr/aarch64-linux-musl/include/ && \
     # 取るのは libcap ではなく libcap2。
-    # Alpine 3.24 の libcap は libcap2 と libcap-utils に依存するだけの
+    # Alpine 3.25 の libcap は libcap2 と libcap-utils に依存するだけの
     # メタパッケージで、.apk は 1301 バイトでファイルを1つも含まない。
     # apk fetch は依存を引かないので、libcap を指定しても
     # libcap.so.2 は取れず <sysroot>/lib/libcap.so がリンク切れになっていた

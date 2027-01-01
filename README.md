@@ -163,7 +163,7 @@ OpenRC（バイナリ9個 + 共有ライブラリ2本 + ヘルパ）で、どの
 | **musl libc** | 1.2.6 | C ライブラリ（軽量でシンプル） |
 | **BusyBox** | 1.38.0 | コアユーティリティ（単一バイナリで多数の Unix コマンド） |
 | **OpenRC** | 0.64.4 | Init システム（systemd より軽量でシンプル） |
-| Alpine Linux | 3.24 | ビルド環境のベース（成果物には含まれない） |
+| Alpine Linux | 3.25 | ビルド環境のベース（成果物には含まれない） |
 
 バージョンの定義は [versions.mk](versions.mk) が唯一の場所。
 現在の値は `make print-versions` で確認できる。
@@ -197,7 +197,7 @@ Kimigayo OS は、**Google の distroless** と **Alpine Linux** の両方の設
 
 ```dockerfile
 # マルチステージビルドで必要なものを全てビルド時に準備
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 RUN apk add --no-cache python3
 
 # 共有ライブラリは手で列挙せず ldd で集める（拡張モジュールの依存も含める）
