@@ -210,7 +210,7 @@ RUN mkdir -p /stage/usr/bin /stage/usr/lib \
        | xargs -I{} cp -L {} /stage/usr/lib/
 
 # Kimigayo OSで最小ランタイム環境を構築（版を固定する）
-FROM ishinokazuki/kimigayo-os:3.1.0
+FROM ishinokazuki/kimigayo-os:3.3.0
 COPY --from=builder /stage/ /
 COPY app.py /app/
 USER 65534
