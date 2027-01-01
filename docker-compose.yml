@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
       args:
         # versions.mk / git タグ由来。Makefile が export して渡す。
-        ALPINE_VERSION: "${ALPINE_VERSION:-3.24}"
+        ALPINE_VERSION: "${ALPINE_VERSION:-3.25}"
         KIMIGAYO_VERSION: "${KIMIGAYO_VERSION:-dev}"
     image: kimigayo-os-build:latest
     container_name: kimigayo-build-env
